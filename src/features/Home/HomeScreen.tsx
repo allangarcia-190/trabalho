@@ -2,8 +2,8 @@ import Header from "@/components/Header";
 import { RootStackParamList } from "@/navigation/types";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { useState } from "react";
-import { Button, Image, ScrollView, Text, TextInput } from "react-native";
-
+import { Button, Image, ScrollView, Text, TextInput, View } from "react-native";
+import { calcTable } from "@/components/CalendaConf/Calendar";
 type NavigationProps = NativeStackScreenProps<RootStackParamList, "HomeScreen">;
 
 const HomeScreen = ({ navigation }: NavigationProps) => {
@@ -12,35 +12,28 @@ const HomeScreen = ({ navigation }: NavigationProps) => {
   const [email, setEmail] = useState<string>("" as string); // 2 formas de tipificar
   const [curso, setCurso] = useState("Engenharia Informatica");
   const valida = curso.length > 0;
+  const calendario = calcTable(2026);
   return (
     <ScrollView>
-      <Header title="Home Screen" />
-      <Text style={{ fontSize: 18 }}>{nome}</Text>
-      <Text>{idade + 10}</Text>
-      {/* <Text>{text}</Text> */}
-      <Text>{curso}</Text>
-      <Text>{email}</Text>
-      <TextInput
-        value={email}
-        onChangeText={setEmail}
-        placeholder="Digite o email"
-      />
-      <Button onPress={() => navigation.navigate("Tarefas")} title="Button1" />
-      {/* Imagem remota */}
-      <Image
-        source={{ uri: "https://via.placeholder.com/150" }}
-        style={{ width: 150, height: 150 }}
-      />
-      {/* Imagem local */}
-      <Image
-        source={require("@/assets/images/icon.png")}
-        style={{ width: 150, height: 150 }}
-      />
-      {/* Operador ternário */}
-      <Text>{valida ? "Válido" : "Inválido"}</Text>
-      <Text style={{ fontSize: 20 }}>
-        Bla bla bla text <Text style={{ fontWeight: "bold" }}>longo</Text>
+      <Header title="Calendario" subtitle="" />
+      <Text style={{ textAlign: "center", fontSize: 18, fontWeight: "bold", marginBottom: 10 }}>
+        Calendário de 2026
       </Text>
+      <Text style={{flexDirection: "row", justifyContent: "center"}}>Janeiro</Text>
+      {calendario[0].map((semana, index) => (
+        <View key={index} style={{ flexDirection: "row", justifyContent: "center" }}>
+          {semana.map((dia, diaIndex) => (
+            <Text key={diaIndex} style={{ width: 60, textAlign: "center", borderWidth: 1, borderColor: "#000" }}>
+              {dia}
+            </Text>
+          ))}
+        </View>
+      ))}
+
+      {/* <Text>{text}</Text> */}
+      <Button style={{}} onPress={() => navigation.navigate("Tarefas")} title="Button1" />
+      {/* Imagem remota */}
+      
     </ScrollView>
   );
 };
