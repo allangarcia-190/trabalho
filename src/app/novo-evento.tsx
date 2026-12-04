@@ -19,7 +19,7 @@ export default function NovoEvento() {
   const horaInvalida = !/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(hora.trim());
   const tituloinvalido = titulo.trim().length === 0;
   const [descricao, setDescricao] = useState(evento?.descricao ?? "");
-  const descricaoInvalida = descricao.trim().length === 0;
+  /*const descricaoInvalida = descricao.trim().length === 0;*/   /*genio da lampada isto é inutil*/
   const estilos = StyleSheet.create({
     rotulo: {
     color: cores.texto,
@@ -45,7 +45,7 @@ export default function NovoEvento() {
 function guardarEvento() {
   setTrytosave(true);
 
-  if (tituloinvalido || horaInvalida || descricaoInvalida || !data || !contexto) {
+  if (tituloinvalido || horaInvalida /*|| descricaoInvalida */|| !data || !contexto) {
     return;
   }
 
@@ -104,7 +104,7 @@ if (evento) {
   style={[estilos.campo, estilos.descricao]}
 />
 
-{trytosave && descricaoInvalida && (
+{trytosave && /* descricaoInvalida &&*/ (
   <Text style={{ color: "red" }}>Escreve uma descrição para o evento.</Text>
 )}
 
